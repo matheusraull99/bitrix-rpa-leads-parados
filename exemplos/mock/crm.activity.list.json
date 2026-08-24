@@ -1,0 +1,26 @@
+[
+  {
+    "ID": "9001",
+    "OWNER_ID": "2012",
+    "OWNER_TYPE_ID": 2,
+    "SUBJECT": "Ligação de acompanhamento",
+    "CREATED": "@dias:-2",
+    "COMPLETED": "Y"
+  },
+  {
+    "ID": "9002",
+    "OWNER_ID": "2020",
+    "OWNER_TYPE_ID": 2,
+    "SUBJECT": "E-mail com proposta revisada",
+    "CREATED": "@dias:-4",
+    "COMPLETED": "Y"
+  },
+  {
+    "ID": "9003",
+    "OWNER_ID": "2006",
+    "OWNER_TYPE_ID": 2,
+    "SUBJECT": "Reunião de alinhamento",
+    "CREATED": "@dias:-7",
+    "COMPLETED": "Y"
+  }
+]

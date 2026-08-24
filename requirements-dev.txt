@@ -1,0 +1,2 @@
+# O robo roda so com a biblioteca padrao. Isto aqui e para desenvolver.
+pytest>=8.0

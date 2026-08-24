@@ -1,0 +1,37 @@
+[
+  {
+    "ID": "1",
+    "NAME": "Ana",
+    "LAST_NAME": "Ferraz",
+    "EMAIL": "ana.ferraz@exemplo.com.br",
+    "ACTIVE": true
+  },
+  {
+    "ID": "2",
+    "NAME": "Bruno",
+    "LAST_NAME": "Tavares",
+    "EMAIL": "bruno.tavares@exemplo.com.br",
+    "ACTIVE": true
+  },
+  {
+    "ID": "3",
+    "NAME": "Carla",
+    "LAST_NAME": "Nogueira",
+    "EMAIL": "carla.nogueira@exemplo.com.br",
+    "ACTIVE": true
+  },
+  {
+    "ID": "4",
+    "NAME": "Diego",
+    "LAST_NAME": "Sampaio",
+    "EMAIL": "diego.sampaio@exemplo.com.br",
+    "ACTIVE": true
+  },
+  {
+    "ID": "5",
+    "NAME": "Elisa",
+    "LAST_NAME": "Marques",
+    "EMAIL": "elisa.marques@exemplo.com.br",
+    "ACTIVE": true
+  }
+]

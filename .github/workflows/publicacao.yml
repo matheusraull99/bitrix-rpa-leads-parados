@@ -1,0 +1,70 @@
+name: Relatorio de terca
+
+# Roda toda terca-feira as 09:20 de Brasilia (12:20 UTC) e publica o resultado
+# como issue aberta, para quem quiser comentar.
+on:
+  schedule:
+    - cron: "20 12 * * 2"
+  workflow_dispatch:
+    inputs:
+      publicar_issue:
+        description: "Abrir issue com o relatorio"
+        type: boolean
+        default: true
+
+permissions:
+  contents: read
+  issues: write
+
+concurrency:
+  group: relatorio-semanal
+  cancel-in-progress: false
+
+jobs:
+  relatorio:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.13"
+
+      - name: Rodar o robo
+        env:
+          # Sem segredo configurado o robo cai no modo demo sozinho.
+          BITRIX_WEBHOOK: ${{ secrets.BITRIX_WEBHOOK }}
+          TZ: America/Sao_Paulo
+        run: |
+          MODO=mock
+          if [ -n "$BITRIX_WEBHOOK" ]; then MODO=real; fi
+          echo "Executando em modo $MODO"
+          python -m rpa_leads_parados --modo "$MODO" --saida saida
+
+      - name: Publicar issue com o relatorio
+        if: github.event_name == 'schedule' || inputs.publicar_issue
+        env:
+          GH_TOKEN: ${{ github.token }}
+          TZ: America/Sao_Paulo
+        run: |
+          gh label create relatorio --color 0E8A16 --description "Relatorio automatico" --force
+          {
+            cat saida/relatorio.md
+            echo
+            echo "---"
+            echo
+            echo "Gerado automaticamente pelo workflow [\`$GITHUB_WORKFLOW\`](https://github.com/$GITHUB_REPOSITORY/actions/runs/$GITHUB_RUN_ID)."
+            echo "Achou util, discorda de alguma regra ou faria diferente? **Comente aqui embaixo** -- a issue fica aberta para isso."
+          } > corpo.md
+          gh issue create \
+            --title "Negocios parados - $(date +'%d/%m/%Y')" \
+            --body-file corpo.md \
+            --label relatorio
+
+      - name: Guardar artefatos da execucao
+        uses: actions/upload-artifact@v4
+        with:
+          name: relatorio-${{ github.run_number }}
+          path: saida/
+          retention-days: 30
